@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أدمن - سما</title>
+<style>body{font-family:Tahoma;padding:16px;background:#f8fafc}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;background:#16a34a;color:#fff;border:0;border-radius:10px;font-weight:700;margin-top:8px}.card{background:#fff;padding:12px;border-radius:12px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}</style></head>
+<body><h2>لوحة تحكم - سما</h2>
+<div id="login"><input id="pass" type="password" placeholder="كلمة السر"><button id="loginBtn">دخول</button></div>
+<div id="panel" style="display:none">
+<input id="name" placeholder="اسم المنتج - مثال: سكر"><input id="price" type="number" placeholder="السعر - مثال: 50"><input id="category" placeholder="القسم - مثال: مواد غذائية"><input id="image" placeholder="رابط الصورة (اختياري)"><button id="saveBtn">حفظ المنتج</button><p id="msg"></p><div id="list"></div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "PUT_API_KEY",
+  authDomain: "PUT_AUTH_DOMAIN",
+  projectId: "PUT_PROJECT_ID",
+  storageBucket: "PUT_STORAGE_BUCKET",
+  messagingSenderId: "PUT_SENDER_ID",
+  appId: "PUT_APP_ID"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ADMIN_PASS="1234";
+document.getElementById('loginBtn').onclick=()=>{ if(document.getElementById('pass').value===ADMIN_PASS){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; } else alert('كلمة السر غلط'); };
+document.getElementById('saveBtn').onclick=async()=>{
+  const name=document.getElementById('name').value.trim(), price=Number(document.getElementById('price').value), category=document.getElementById('category').value.trim(), image_url=document.getElementById('image').value.trim();
+  if(!name||!price){ alert('اكتب الاسم والسعر'); return; }
+  try{ await addDoc(collection(db,"products"), {name, price, category, image_url, created_at: new Date()}); document.getElementById('msg').textContent="تم الحفظ ✅"; document.getElementById('name').value=""; document.getElementById('price').value=""; }catch(e){ document.getElementById('msg').textContent="خطأ: "+e.message; }
+};
+onSnapshot(collection(db,"products"), (snap)=>{
+  const list=document.getElementById('list'); list.innerHTML="<h3>المنتجات الحالية</h3>";
+  snap.forEach(d=>{ const p=d.data(); const div=document.createElement('div'); div.className='card'; div.innerHTML=`<span>${p.name} - ${p.price} جنيه</span><button style="width:auto;background:#ef4444;padding:8px 12px" onclick="window.delProd('${d.id}')">حذف</button>`; list.appendChild(div); });
+});
+window.delProd=async(id)=>{ if(confirm('حذف المنتج؟')) await deleteDoc(doc(db,"products",id)); };
+</script></body></html>
