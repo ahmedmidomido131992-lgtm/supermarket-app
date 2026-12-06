@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تجربة</title></head><body style="font-family:Tahoma;padding:16px">
+<h2>صفحة التجربة</h2><div id="out" style="white-space:pre-wrap;background:#f1f5f9;padding:12px;border-radius:10px">جاري التجربة...</div>
+<script>
+const URL="PUT_YOUR_PROJECT_URL_HERE";
+const KEY="PUT_YOUR_ANON_KEY_HERE";
+async function t(){
+ const out=document.getElementById('out');
+ try{
+  const r=await fetch(URL+"/rest/v1/products?select=*",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+  const txt=await r.text();
+  out.textContent="Status: "+r.status+"\n\n"+txt.slice(0,2000);
+ }catch(e){ out.textContent="Fetch Error: "+e.message; }
+}
+t();
+</script></body></html>
