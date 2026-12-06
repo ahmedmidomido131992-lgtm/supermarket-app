@@ -5,8 +5,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = {
-  const firebaseConfig = {
+const firebaseConfig = { 
   apiKey: "AIzaSyB5XRXuuudOmCNrntXjcxhtb5rm_uD8vP0",
   authDomain: "supermarket-app-df5aa.firebaseapp.com",
   projectId: "supermarket-app-df5aa",
@@ -14,7 +13,6 @@ const firebaseConfig = {
   messagingSenderId: "429544851152",
   appId: "1:429544851152:web:a2cab8f3c8843b1d8680d5"
 };
-const PHONE="201010516667";
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const grid=document.getElementById('grid'), status=document.getElementById('status');
